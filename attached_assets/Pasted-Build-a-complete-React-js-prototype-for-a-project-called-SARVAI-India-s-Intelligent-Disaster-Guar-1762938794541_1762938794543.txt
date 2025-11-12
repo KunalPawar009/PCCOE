@@ -1,0 +1,168 @@
+Build a complete React.js prototype for a project called “SARVAI – India’s Intelligent Disaster Guardian.”
+The platform predicts, personalizes, and protects citizens during disasters with AI-based forecasting, safe-route navigation, multilingual alerts, and community verification.
+
+The design must be professional, futuristic, and socially impactful, with a clean blue-white color scheme, subtle animations, and a trustworthy government-tech aesthetic.
+
+🧠 Project Essence
+
+SARVAI (Smart AI Response & Vision for All India) is an AI-powered disaster forecasting and response platform that combines AI predictions, hyperlocal alerts, and real-time safe navigation to protect citizens across India.
+
+Tagline: “AI that predicts danger and guides you to safety.”
+
+Unique Selling Proposition (USP):
+“SARVAI doesn’t just predict disasters — it personally guides you to safety, even when the internet and infrastructure fail.”
+
+🌍 Overall Design Goals
+
+Modern, minimal, and impactful design.
+
+Color palette: Blue (#2563eb), White, Soft Gray, and Light Gradient Accents.
+
+Use Framer Motion for smooth animations and TailwindCSS for styling.
+
+Use Lucide-react for icons.
+
+Rounded corners, card shadows, hover scale effects, and fade transitions.
+
+Typography: Inter, Poppins, or Montserrat.
+
+Fully responsive layout (desktop + mobile).
+
+🏠 Public Website Prototype
+1️⃣ Hero Section
+
+Title: “SARVAI – India’s Intelligent Disaster Guardian.”
+
+Subtitle: “AI that predicts danger and guides you to safety.”
+
+Buttons: “Get Started” and “Learn More.”
+
+Background: abstract gradient or map-style design with subtle motion.
+
+2️⃣ About Section
+
+Paragraph:
+“SARVAI is an AI-powered disaster forecasting and response system that predicts disasters, issues hyperlocal alerts, and navigates citizens to safety — even offline.”
+
+Include an illustration or AI map image (mocked).
+
+3️⃣ Features Section (Animated Cards)
+
+Each card should have hover shadows, soft animations, and an icon.
+
+🌦️ AI Disaster Forecasting – Predicts floods, landslides, cyclones using weather + satellite + IoT data.
+
+🗺️ Safe Route Navigation – Real-time AI-guided evacuation routes even in low connectivity.
+
+🧍‍♂️ Community Verification – Citizens verify and share ground updates via photos or text.
+
+🔔 Hyperlocal Multilingual Alerts – Personalized SMS/app/voice alerts in regional languages.
+
+🛡️ Post-Disaster Recovery Engine – Connects victims to shelters, NGOs, hospitals, and relief.
+
+4️⃣ Impact & Vision Section
+
+Headline: “Smarter Forecasts. Safer Futures.”
+
+Stats section (mock numbers):
+
+90% Accurate Forecasts
+
+50% Faster Evacuations
+
+100+ Districts Covered
+
+5️⃣ Call to Action
+
+Title: “Experience the Future of Disaster Response.”
+
+Text: “Join us in building India’s most intelligent and inclusive disaster-safety network.”
+
+Button: “Get Involved.”
+
+6️⃣ Footer
+
+Simple footer with links: © 2025 SARVAI | About | Contact | Privacy Policy
+
+🖥️ Admin / Government Dashboard Prototype
+🎯 Goal:
+
+To give NDMA and district officers a real-time view of disaster status, alerts, and citizen reports.
+
+🧩 Layout:
+
+Sidebar Navigation:
+Dashboard | Alerts | Live Map | Reports | Resources | Settings
+
+Topbar: Search, Notifications, and Profile icon.
+
+🗺️ Dashboard Widgets:
+
+Live Disaster Map (Mock) – India map with highlighted flood/cyclone zones.
+
+Active Alerts Card – e.g., Flood: 2 | Cyclone: 1 | Landslide: 3.
+
+Citizen Reports Card – Verified vs Unverified with pie chart.
+
+Resource Tracker – Shelters, ambulances, food stock (dummy data).
+
+AI Forecast Chart – Predicted risk level over time (simple line chart).
+
+🧠 Additional Features:
+
+Cards have gradient backgrounds and hover effects.
+
+Each section animates in using Framer Motion.
+
+Display mock data (JSON format).
+
+🔒 Optional Components:
+
+Login Page for officials (email/password form).
+
+Loader animation (spinning radar icon).
+
+Toast notifications for “New Alert Received.”
+
+⚙️ Technical Stack
+
+Frontend: React, TailwindCSS, Framer Motion, Lucide-react.
+
+Charts: Recharts or Chart.js.
+
+Map Mock: Static image or Mapbox placeholder.
+
+State Management: Context API or Redux Toolkit (if needed).
+
+🧾 Included Information from PRD
+
+Forecast Accuracy: 85%+
+
+Alert Latency: <10s
+
+Offline and multilingual capability.
+
+Target users: Citizens, NDMA, NGOs.
+
+Core focus: Predict → Protect → Guide → Rebuild.
+
+💎 Overall Vibe
+
+Professional, data-driven, yet human-focused.
+
+Feels like a product from ISRO or Digital India Initiative.
+
+Minimal clutter, smooth motion, smart use of whitespace.
+
+Deliverables:
+
+Responsive Public Website (Landing Page).
+
+Functional Dashboard Prototype with cards, charts, and mock map.
+
+All UI interactions have hover animations and soft shadows.
+
+Code should be modular, clean, and reusable.
+
+Tagline to display on top:
+🛰️ “SARVAI – AI That Predicts Danger and Guides You to Safety.”
