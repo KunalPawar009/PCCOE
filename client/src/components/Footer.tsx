@@ -7,10 +7,8 @@ export default function Footer() {
         <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-muted-foreground">
           <span>© 2025 SARVAI</span>
           <span className="hidden sm:inline">|</span>
-          <Link href="/#about">
-            <a className="hover:text-primary transition-colors" data-testid="link-footer-about">
-              About
-            </a>
+          <Link href="/#about" className="hover:text-primary transition-colors" data-testid="link-footer-about">
+            About
           </Link>
           <span>|</span>
           <a href="#" className="hover:text-primary transition-colors" data-testid="link-footer-contact">

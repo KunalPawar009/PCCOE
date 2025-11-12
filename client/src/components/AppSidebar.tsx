@@ -28,11 +28,9 @@ export default function AppSidebar() {
   return (
     <Sidebar>
       <SidebarHeader className="p-4">
-        <Link href="/dashboard">
-          <a className="flex items-center gap-2 hover-elevate active-elevate-2 px-3 py-2 rounded-md" data-testid="link-sidebar-home">
-            <Satellite className="h-6 w-6 text-sidebar-primary" />
-            <span className="text-xl font-bold">SARVAI</span>
-          </a>
+        <Link href="/dashboard" className="flex items-center gap-2 hover-elevate active-elevate-2 px-3 py-2 rounded-md" data-testid="link-sidebar-home">
+          <Satellite className="h-6 w-6 text-sidebar-primary" />
+          <span className="text-xl font-bold">SARVAI</span>
         </Link>
       </SidebarHeader>
       <SidebarContent>
@@ -43,11 +41,9 @@ export default function AppSidebar() {
               {menuItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild isActive={location === item.url}>
-                    <Link href={item.url}>
-                      <a data-testid={`link-sidebar-${item.title.toLowerCase()}`}>
-                        <item.icon />
-                        <span>{item.title}</span>
-                      </a>
+                    <Link href={item.url} data-testid={`link-sidebar-${item.title.toLowerCase()}`}>
+                      <item.icon />
+                      <span>{item.title}</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
