@@ -4,8 +4,19 @@ import DashboardHeader from "@/components/DashboardHeader";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
-import mapImage from "@assets/generated_images/Dashboard_disaster_map_mock_ad2b0210.png";
-import { MapPin, AlertCircle } from "lucide-react";
+import { AlertCircle, MapPin } from "lucide-react";
+import { MapContainer, TileLayer, Marker, Popup, Circle } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
+import L from "leaflet";
+import { useState } from "react";
+
+// Fix default marker icon issue with Leaflet in React
+delete (L.Icon.Default.prototype as any)._getIconUrl;
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
+  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
+  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
+});
 
 export default function LiveMap() {
   const style = {
@@ -22,12 +33,23 @@ export default function LiveMap() {
     { id: 6, type: "Landslide", location: "Himachal Pradesh - Kinnaur", severity: "medium", lat: 31.6042, lng: 78.3679 },
   ];
 
+  const [selectedZone, setSelectedZone] = useState<number | null>(null);
+
   const getSeverityColor = (severity: string) => {
     switch (severity) {
-      case "critical": return "bg-destructive text-destructive-foreground";
-      case "high": return "bg-orange-500 text-white";
-      case "medium": return "bg-yellow-500 text-black";
-      default: return "bg-muted text-muted-foreground";
+      case "critical": return { badge: "bg-destructive text-destructive-foreground", circle: "#ef4444" };
+      case "high": return { badge: "bg-orange-500 text-white", circle: "#f97316" };
+      case "medium": return { badge: "bg-yellow-500 text-black", circle: "#eab308" };
+      default: return { badge: "bg-muted text-muted-foreground", circle: "#6b7280" };
+    }
+  };
+
+  const getRadius = (severity: string) => {
+    switch (severity) {
+      case "critical": return 50000;
+      case "high": return 35000;
+      case "medium": return 25000;
+      default: return 15000;
     }
   };
 
@@ -55,15 +77,61 @@ export default function LiveMap() {
 
               <div className="grid lg:grid-cols-3 gap-6">
                 <Card className="lg:col-span-2" data-testid="card-main-map">
-                  <CardContent className="p-6">
-                    <div className="relative w-full aspect-video bg-muted rounded-lg overflow-hidden">
-                      <img 
-                        src={mapImage} 
-                        alt="India Disaster Map" 
-                        className="w-full h-full object-cover"
-                        data-testid="img-main-disaster-map"
-                      />
-                      <div className="absolute top-4 right-4 bg-background/90 backdrop-blur-sm px-4 py-3 rounded-lg space-y-2">
+                  <CardContent className="p-0">
+                    <div className="relative w-full h-[600px] rounded-lg overflow-hidden">
+                      <MapContainer
+                        center={[23.5937, 78.9629]}
+                        zoom={5}
+                        style={{ height: '100%', width: '100%' }}
+                        className="z-0"
+                      >
+                        <TileLayer
+                          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                        />
+                        
+                        {activeZones.map((zone) => {
+                          const colors = getSeverityColor(zone.severity);
+                          return (
+                            <div key={zone.id}>
+                              <Circle
+                                center={[zone.lat, zone.lng]}
+                                radius={getRadius(zone.severity)}
+                                pathOptions={{
+                                  fillColor: colors.circle,
+                                  fillOpacity: 0.2,
+                                  color: colors.circle,
+                                  weight: 2,
+                                }}
+                              />
+                              <Marker
+                                position={[zone.lat, zone.lng]}
+                                eventHandlers={{
+                                  click: () => {
+                                    setSelectedZone(zone.id);
+                                    console.log('Zone selected:', zone);
+                                  },
+                                }}
+                              >
+                                <Popup>
+                                  <div className="p-2">
+                                    <div className="font-bold text-base mb-2">{zone.type}</div>
+                                    <div className="text-sm mb-2">{zone.location}</div>
+                                    <div className="text-xs text-muted-foreground mb-2">
+                                      {zone.lat.toFixed(4)}°N, {zone.lng.toFixed(4)}°E
+                                    </div>
+                                    <div className={`inline-block px-2 py-1 rounded text-xs ${getSeverityColor(zone.severity).badge}`}>
+                                      {zone.severity.toUpperCase()}
+                                    </div>
+                                  </div>
+                                </Popup>
+                              </Marker>
+                            </div>
+                          );
+                        })}
+                      </MapContainer>
+                      
+                      <div className="absolute top-4 right-4 bg-background/90 backdrop-blur-sm px-4 py-3 rounded-lg space-y-2 z-[1000]">
                         <div className="flex items-center gap-2">
                           <div className="w-3 h-3 bg-destructive rounded-full animate-pulse"></div>
                           <span className="font-semibold">{activeZones.length} Active Zones</span>
@@ -73,7 +141,7 @@ export default function LiveMap() {
                         </div>
                       </div>
                       
-                      <div className="absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-3 rounded-lg">
+                      <div className="absolute bottom-4 left-4 bg-background/90 backdrop-blur-sm px-4 py-3 rounded-lg z-[1000]">
                         <div className="text-xs font-medium mb-2">Legend</div>
                         <div className="space-y-1 text-xs">
                           <div className="flex items-center gap-2">
@@ -99,26 +167,34 @@ export default function LiveMap() {
                     <CardTitle className="text-xl font-semibold">Active Zones</CardTitle>
                     <AlertCircle className="h-5 w-5 text-destructive" />
                   </CardHeader>
-                  <CardContent className="space-y-3 max-h-[500px] overflow-y-auto">
-                    {activeZones.map((zone) => (
-                      <div
-                        key={zone.id}
-                        className="p-4 bg-muted/50 rounded-lg hover-elevate cursor-pointer transition-all"
-                        data-testid={`zone-item-${zone.id}`}
-                        onClick={() => console.log('Zone selected:', zone)}
-                      >
-                        <div className="flex items-start justify-between gap-2 mb-2">
-                          <Badge className={getSeverityColor(zone.severity)}>
-                            {zone.type}
-                          </Badge>
-                          <MapPin className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+                  <CardContent className="space-y-3 max-h-[550px] overflow-y-auto">
+                    {activeZones.map((zone) => {
+                      const colors = getSeverityColor(zone.severity);
+                      return (
+                        <div
+                          key={zone.id}
+                          className={`p-4 bg-muted/50 rounded-lg hover-elevate cursor-pointer transition-all ${
+                            selectedZone === zone.id ? 'ring-2 ring-primary' : ''
+                          }`}
+                          data-testid={`zone-item-${zone.id}`}
+                          onClick={() => {
+                            setSelectedZone(zone.id);
+                            console.log('Zone selected:', zone);
+                          }}
+                        >
+                          <div className="flex items-start justify-between gap-2 mb-2">
+                            <Badge className={colors.badge}>
+                              {zone.type}
+                            </Badge>
+                            <MapPin className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+                          </div>
+                          <div className="text-sm font-medium mb-1">{zone.location}</div>
+                          <div className="text-xs text-muted-foreground">
+                            {zone.lat.toFixed(4)}°N, {zone.lng.toFixed(4)}°E
+                          </div>
                         </div>
-                        <div className="text-sm font-medium mb-1">{zone.location}</div>
-                        <div className="text-xs text-muted-foreground">
-                          {zone.lat.toFixed(4)}°N, {zone.lng.toFixed(4)}°E
-                        </div>
-                      </div>
-                    ))}
+                      );
+                    })}
                   </CardContent>
                 </Card>
               </div>
